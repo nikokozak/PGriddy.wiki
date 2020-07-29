@@ -41,8 +41,9 @@ for (Grid_Point point : myPointGrid) {
 
 ### Getting Points
 
+Getting points from a PointGrid will return a __PointList__ containing references to said GridPoints if the result of the operation is more than one GridPoint selected. This PointList can be operated on, and has many of the same methods a PointGrid has.
+
 #### `get_point` | `get_point_safe`
-Getting points from a PointGrid will return a __PointList__ containing references to said points. This PointList can be operated on, and has many of the same methods a PointGrid has.
 
 ```
 Grid_Point p1 = myPointGrid.get_point(int col, int row);
@@ -52,3 +53,14 @@ Here, `get_point` will "wrap around" the grid if a given `col` or `row` value ex
 Attributes:
 - `col`, `row`: column and row of Grid_Point we want to retrieve.
 
+#### `get_point_mirror` | `get_point_mirror_x` | `get_point_mirror_y`
+`get_point_mirror` - gets point from the opposite quadrant of given point (i.e. mirrored across both X and Y axes).
+`get_point_mirror_x` - gets point mirrored across X axis.
+`get_point_mirror_y` - idem, Y axis. 
+```
+Grid_Point p1 = myPointGrid.get_point_mirror(int col, int row);
+Grid_Point p2 = myPointGrid.get_point_mirror_x(int col, int row);
+Grid_Point p3 = myPointGrid.get_point_mirror_y(int col, int row);
+```
+Attributes:
+- `col`, `row`: column and row of reference Grid_Point.
