@@ -27,3 +27,12 @@ Attributes:
 - `type`: 0 - draw as point(), 1 - draw as circle(), 2 - draw as square().
 - `weight`: whether to color the points according to their weight (0 -> 1, black -> white). Useful for debugging.
 - `size`: the size of the shape set in `type`.
+
+### Iterating through GridPoints
+
+The GridPoints belonging to a particular PointGrid are stored in the `.points` field as a nested `ArrayList`. Instead of iterating over them directly, you should try and use the custom iterator for the class.
+```
+for (Grid_Point point : myPointGrid) {
+   ...do something with point...
+   circle(point.xPos, point.yPos, point.weight);
+}
