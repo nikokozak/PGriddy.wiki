@@ -46,8 +46,8 @@ Getting points from a PointGrid will return a __PointList__ containing reference
 #### `get_point` | `get_point_safe`
 
 ```
-Grid_Point p1 = myPointGrid.get_point(int col, int row);
-Grid_Point p2 = myPointGrid.get_point_safe(int col, int row);
+GridPoint p1 = myPointGrid.get_point(int col, int row);
+GridPoint p2 = myPointGrid.get_point_safe(int col, int row);
 ```
 Here, `get_point` will "wrap around" the grid if a given `col` or `row` value extends the actual number of rows or cols in a PointGrid. `get_point_safe` will instead throw an error if col or row are out of bounds.
 Attributes:
@@ -60,9 +60,30 @@ Attributes:
 
 `get_point_mirror_y` - idem, Y axis. 
 ```
-Grid_Point p1 = myPointGrid.get_point_mirror(int col, int row);
-Grid_Point p2 = myPointGrid.get_point_mirror_x(int col, int row);
-Grid_Point p3 = myPointGrid.get_point_mirror_y(int col, int row);
+GridPoint p1 = myPointGrid.get_point_mirror(int col, int row);
+GridPoint p2 = myPointGrid.get_point_mirror_x(int col, int row);
+GridPoint p3 = myPointGrid.get_point_mirror_y(int col, int row);
 ```
 Attributes:
-- `col`, `row`: column and row of reference Grid_Point.
+- `col`, `row`: column and row of reference GridPoint.
+
+### `get_row` | `get_column`
+Get PointList of points corresponding to either a row or a column of PointGrid.
+
+```
+PointList p1 = myPointGrid.get_column(int col);
+PointList p2 = myPointGrid.get_row(int row);
+```
+Attributes:
+- `col`, `row`: index number of column or row we want.
+
+### `get_points_by_weight`
+Gets PointList of points that fall between a certain range [floor, ceil) of weights.
+
+```
+PointList p1 = myPointGrid.get_points_by_weight(double floor, double ceiling);
+```
+Attributes:
+- `floor`: bottom cutoff of weights (below this they won't be selected).
+- `ceiling`: top cutoff of weights (above this they won't be selected). Exclusive.
+
