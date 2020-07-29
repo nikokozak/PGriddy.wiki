@@ -67,7 +67,7 @@ GridPoint p3 = myPointGrid.get_point_mirror_y(int col, int row);
 Attributes:
 - `col`, `row`: column and row of reference GridPoint.
 
-### `get_row` | `get_column`
+#### `get_row` | `get_column`
 Get PointList of points corresponding to either a row or a column of PointGrid.
 
 ```
@@ -77,7 +77,7 @@ PointList p2 = myPointGrid.get_row(int row);
 Attributes:
 - `col`, `row`: index number of column or row we want.
 
-### `get_points_by_weight`
+#### `get_points_by_weight`
 Gets PointList of points that fall between a certain range [floor, ceil) of weights.
 
 ```
