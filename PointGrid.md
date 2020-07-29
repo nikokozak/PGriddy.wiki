@@ -189,3 +189,19 @@ Attributes:
 - 0: top, 1: top-right, 2: right, 3: bottom-right, 4: bottom, 5: bottom-left, 6: left, 7: top-left. 
 - `reps`: how many steps will be taken before the sampling algorithm ends.
 - `overflow`: whether to wrap around the grid if the sampling overflows over the edge, or stop the algorithm when this happens.
+
+### Weighting a PointGrid
+As with the `color` methods, these will apply to all GridPoints in a PointGrid equally unless provided with a Selection.
+
+#### `weight`
+```
+myPointGrid.weight(double w);
+myPointGrid.weight(double w, Selection s);
+```
+- `w`: set all GridPoints to this weight.
+- `s`: limit GridPoints affected to this Selection.
+
+#### `weight_add`
+```
+myPointGrid.weight_add(double w);
+myPointGrid.weight_add(double w, Selection s);
