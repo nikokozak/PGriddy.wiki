@@ -158,4 +158,15 @@ Attributes:
 - `radius`: radius of circle.
 
 #### `get_pattern`
+Gets a pattern of GridPoints from a PointGrid. The actual pattern used to sample for GridPoints is provided to the function is a List<Integer>, with numbers 0-7 representing relative directions from previous point in pattern. The code below will start at a given col, row, and sample the point immediately below the first, then the next below that, the next below that, then the point to the bottom-right of the last, etc.
 
+```
+List<Integer> pattern = Arrays.asList(4, 4, 4, 3, 3, 0, 0, 2, 2);
+PointList myPattern = myPointGrid.get_pattern(int col, int row, List<Integer> patternList, int reps, boolean overflow);
+```
+Attributes:
+- `col`, `row`: initial coordinates of grid where patterning sampling will start from.
+- `patternList`: a List<Integer> containing numbers representing directions in which to move relative to the previous point while sampling.
+- 0: top, 1: top-right, 2: right, 3: bottom-right, 4: bottom, 5: bottom-left, 6: left, 7: top-left. 
+- `reps`: how many steps will be taken before the sampling algorithm ends.
+- `overflow`: whether to wrap around the grid if the sampling overflows over the edge, or stop the algorithm when this happens.
