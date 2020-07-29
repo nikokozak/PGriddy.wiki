@@ -28,6 +28,25 @@ Attributes:
 - `weight`: whether to color the points according to their weight (0 -> 1, black -> white). Useful for debugging.
 - `size`: the size of the shape set in `type`.
 
+### Coloring a Grid
+
+These methods apply color to all points in a PointGrid indiscriminately, except for the methods that accept a Selection as a parameter.
+
+```
+myPointGrid.color(int gs);
+myPointGrid.color(int r, int g, int b);
+myPointGrid.color(int r, int g, int b, int a);
+
+myPointGrid.color(int gs, Selection s);
+myPointGrid.color(int r, int g, int b, Selection s);
+myPointGrid.color(int r, int g, int b, int a, Selection s);
+```
+Attributes:
+- `gs`: grayscale value to apply [0-255].
+- `r`, `g`, `b`: red, green, and blue values to apply [0-255].
+- `a`: alpha value to apply [0-255].
+- `s`: Selection limiter - color will only be applied inside the Selection `s`.
+
 ### Iterating through GridPoints
 
 The GridPoints belonging to a particular PointGrid are stored in the `.points` field as a nested `ArrayList`. Instead of iterating over them directly, you should try and use the custom iterator for the class.
