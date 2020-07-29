@@ -1,4 +1,4 @@
-#P-Griddy#
+# P-Griddy
 
 **A collection of tools for working with grids of points in Processing**
 
@@ -6,9 +6,9 @@ P-Griddy is a simple library for working with grids, grid-points, and grid-based
 
 P-Griddy is by no means a full, or even regularly maintained library, just a set of tools I thought might be useful to people. Feel free to use P-Griddy in any project you like, and let me know if you make something cool :)
 
-##Basics##
+## Basics
 
-###-- Creating a Grid --###
+### -- Creating a Grid --
 
 Everything in P-Griddy revolves around the PointGrid. A PointGrid is exactly what it sounds like - a grid of points.
 
@@ -20,7 +20,7 @@ This will create a PointGrid at the center of the Processing sketch, with 15 poi
 
 Once you've created a PointGrid, you cannot change its spacing or the number of points it cointains.
 
-###-- Grid Points --###
+### -- Grid Points --
 
 Unsurprisingly, points in P-Griddy are called GridPoints. The secret to most of the functions in the P-Griddy library is that each GridPoint has a unique __*weight*__ associated with it. We'll look at this a bit later.
 
@@ -33,7 +33,7 @@ GridPoint myGridPoint = myPointGrid.get_point(3, 3);
 This point is still tied to the point in the Grid - it's not a new point, we've only selected it! This means
 that we can then do cool stuff with the point, and see it reflected in our original PointGrid.
 
-###- Drawing Points and Grids -###
+### -- Drawing Points and Grids --
 
 You can __draw__ a GridPoint or PointGrid by calling the draw() method of either.
 
@@ -111,7 +111,7 @@ myCirclePoints.draw(1, 3, false); <--- Draw our PointList as circles, size3, wit
 In fact, most methods available to you as part of the PointGrid class are also available as part of the PointList class.
 This is because all points in a PointList still belong, ultimately, to the PointGrid in which they were created.
 
-###- Moving Points -###
+### - Moving Points -
 
 Moving GridPoints by themselves, in a PointList, or in a PointList is as easy as calling:
 
@@ -133,7 +133,7 @@ myGridPoint.reset_move();
 myPointList.reset_move();
 myPointGrid.reset_move();
 ```
-###- Point Weight -###
+### -- Point Weight --
 
 Every GridPoint has an associated "weight", ranging from 0.0 to 1.0.
 This weight can be set manually, through gradients, and/or noise functions.
@@ -182,7 +182,7 @@ draw() {
 }
 ```
 
-###- Gradients, Noise, and Blending -###
+### -- Gradients, Noise, and Blending --
 
 Most weight applicators (Noises, Gradients, or just weight() methods) have a blending and opacity option. This means that
 weight applicators can be layered to produce even more complex patterns. Let's look at a few examples of this workflow:
