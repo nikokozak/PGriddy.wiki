@@ -96,7 +96,7 @@ Attributes:
 - `floor`: bottom cutoff of weights (below this they won't be selected).
 - `ceiling`: top cutoff of weights (above this they won't be selected). Exclusive.
 
-### `get_region`
+#### `get_region`
 Gets PointList of points within a given rectangular region of a PointGrid.
 
 ```
@@ -140,7 +140,7 @@ Attributes:
 #### `get_circle`
 Gets a circle of GridPoints.
 
-````
+```
 PointList circle = myPointGrid.get_circle(int col, int row, int radius);
 ```
 Attributes:
