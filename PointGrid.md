@@ -77,6 +77,15 @@ PointList p2 = myPointGrid.get_row(int row);
 Attributes:
 - `col`, `row`: index number of column or row we want.
 
+#### `get_every`
+Gets points by skipping over columns and rows while iterating through PointGrid.
+
+```
+PointList p1 = myPointGrid.get_every(int cols, int rows);
+```
+Attributes
+- `cols`, `rows`: how many `cols` to skip between each GridPoint, idem for `rows`.
+
 #### `get_points_by_weight`
 Gets PointList of points that fall between a certain range [floor, ceil) of weights.
 
@@ -86,4 +95,67 @@ PointList p1 = myPointGrid.get_points_by_weight(double floor, double ceiling);
 Attributes:
 - `floor`: bottom cutoff of weights (below this they won't be selected).
 - `ceiling`: top cutoff of weights (above this they won't be selected). Exclusive.
+
+### `get_region`
+Gets PointList of points within a given rectangular region of a PointGrid.
+
+```
+PointList p1 = myPointGrid.get_region(int col0, int row0, int col1, int row1);
+```
+Attributes:
+- `col0`, `row0`: Grid coordinates of top-left point of rectangle to select.
+- `col1`, `row1`: Grid coordinates of bottom-right point of rectangle to select.
+
+#### `get_line` | `get_line_No_Op`
+Gets a rasterized line from a grid. Implements a modified rasterizing algo by Alois Zingl (http://members.chello.at/~easyfilter/Bresenham.pdf). `No_Op` version does not implement a rasterizing algo, instead it simply naively samples points.
+
+```
+PointList line = myPointGrid.get_line(int col0, int row0, int col1, int row1);
+PointList line = myPointGrid.get_line_No_Op(int col0, int row0, int col1, int row1);
+```
+Attributes:
+- `col0`, `row0`: Grid coordinates of line start.
+- `col1`, `row1`: Grid coordinates of line end.
+
+#### `get_polyline`
+Gets a rasterized polyline from grid.
+
+```
+PointList polyline = myPointGrid.get_polyline(PointList pl, boolean closed);
+```
+Attributes:
+- `pl`: A PointList of GridPoints that serve as vertices of the polyline.
+- `closed`: Whether to close off the polyline or not.
+
+#### `get_polyline_fill`
+Gets a polyline, and all points within it.
+*MIGHT be buggy with extreme shapes.
+
+```
+PointList polygon = myPointGrid.get_polyline_fill(PointList pl);
+```
+Attributes:
+- `pl`: A PointList of GridPoints that serve as vertices of the polyline.
+
+#### `get_circle`
+Gets a circle of GridPoints.
+
+````
+PointList circle = myPointGrid.get_circle(int col, int row, int radius);
+```
+Attributes:
+- `col`, `row`: column and row of circle centerpoint.
+- `radius`: radius of circle.
+
+#### `get_circle_fill`
+Gets a circle of GridPoints, and all points inside it.
+
+```
+PointList filledCircle = myPointGrid.get_circle_fill(int col, int row, int radius);
+```
+Attributes:
+- `col`, `row`: column and row of circle centerpoint.
+- `radius`: radius of circle.
+
+#### `get_pattern`
 
