@@ -55,7 +55,9 @@ Attributes:
 
 #### `get_point_mirror` | `get_point_mirror_x` | `get_point_mirror_y`
 `get_point_mirror` - gets point from the opposite quadrant of given point (i.e. mirrored across both X and Y axes).
+
 `get_point_mirror_x` - gets point mirrored across X axis.
+
 `get_point_mirror_y` - idem, Y axis. 
 ```
 Grid_Point p1 = myPointGrid.get_point_mirror(int col, int row);
