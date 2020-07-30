@@ -198,10 +198,86 @@ As with the `color` methods, these will apply to all GridPoints in a PointGrid e
 myPointGrid.weight(double w);
 myPointGrid.weight(double w, Selection s);
 ```
-- `w`: set all GridPoints to this weight.
+Attributes
+- `w`: set all GridPoints to this weight (capped at 1.0).
 - `s`: limit GridPoints affected to this Selection.
 
 #### `weight_add`
 ```
 myPointGrid.weight_add(double w);
 myPointGrid.weight_add(double w, Selection s);
+```
+Attributes
+- `w`: add this weight to all GridPoints (capped at 1.0).
+- `s`: limit GridPoints affected to this Selection.
+
+#### `weight_multiply`
+```
+myPointGrid.weight_multiply(double factor);
+myPointGrid.weight_multiply(double factor, Selection s);
+```
+Attributes
+- `factor`: multiply all weights by this factor (result capped at 1.0).
+- `s`: limit GridPoints affected to this Selection.
+
+#### `weight_reset`
+
+Resets all weights in PointGrid to 1.0.
+```
+myPointGrid.weight_reset();
+myPointGrid.weight_reset(Selection s);
+```
+Attributes
+- `s`: limit GridPoints affected to this Selection.
+
+#### `filter`
+
+Sets all weights outside this threshold to 0.0.
+```
+myPointGrid.filter(double floor, double ceiling);
+myPointGrid.filter(double floor, double ceiling, Selection s);
+```
+Attributes
+- `floor`, `ceiling`: lower and upper limits - every point outside this weight range will be set to 0.0.
+- `s`: limit GridPoitns affected to this Selection.
+
+### Images
+
+#### `image`
+Applies a `PImage` to a PointGrid, meaning GridPoints in the PointGrid are weighted according to brightness values in a provided PImage. The PImage can be moved around, used to subtract or blend weight. Can be used as a movie player as well.
+
+```
+PImage myPImage...
+
+myPointGrid.image(PImage img, String mode, int shiftX, int shiftY, boolean subtract, boolean blend, double opacity);
+```
+Attributes
+- `img`: PImage to apply.
+- `mode`: One of: "r" (reds), "g" (greens), "b" (blues), "l" (luma) <- the sampling mode to use.
+- `shiftX`: shift the image left (-) or right (+)
+- `shiftY`: shift the image up (+) or down (-)
+- `subtract`: whether to subtract the new weights from previous weights (only works in blend mode).
+- `blend`: whether to blend new weights with previous weights.
+- `opacity`: opacity value of new weights.  
+
+### Gradients
+
+#### `applyGradient`
+Applies a `Gradient` to a PointGrid. For more info, see Gradient page.
+
+```
+myPointGrid.applyGradient(Gradient g);
+```
+Attributes
+- `g`: Gradient to apply.
+
+### Noise
+
+#### `applyNoise`
+Applies a `Noise` to a PointGrid. For more info, see Noise page.
+
+```
+myPointGrid.applyNoise(Noise n);
+```
+Attributes
+- `n`: Noise to apply.
