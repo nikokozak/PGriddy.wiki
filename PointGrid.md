@@ -36,7 +36,7 @@ myPointGrid.draw(int type, float size, boolean weight)
 ```
 Attributes:
 - `type`: 0 - draw as point(), 1 - draw as circle(), 2 - draw as square().
-- `weight`: whether to color the points according to their weight (0 -> 1, black -> white). Useful for debugging.
+- `weight`: whether to apply an alpha value to the points according to their weight (0 -> transparent, 1 -> opaque).
 - `size`: the size of the shape set in `type`.
 
 ### Coloring a Grid
