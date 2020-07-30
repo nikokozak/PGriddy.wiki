@@ -49,8 +49,8 @@ myGridPoint.draw(1, true); <-- Draws the GridPoint as a circle, and colors it by
 myGridPoint.draw(2, 3, true); <-- Draws a GridPoint as a square, of size 3, and colors it by its weight.
 
 myPointGrid.draw(1); <-- Draws the points in PointGrid as circles [0: point, 1: circle, 2: square]
-myPointGrid.draw(1, true); <-- Draws the points in PointGrid as circles, and colors them by their weight.
-myPointGrid.draw(2, 3, true); <-- Draws the points in PointGrid as squares, of size 3, and colors them by their weight.
+myPointGrid.draw(1, true); <-- Draws the points in PointGrid as circles, and sets their alpha by weight.
+myPointGrid.draw(2, 3, true); <-- Draws the points in PointGrid as squares, of size 3, and sets their alpha by weight.
 ```
 
 You can set the __color__ of individual points, or all GridPoints in a PointGrid collectively.
@@ -96,7 +96,7 @@ setup() {
 draw() {
     background(0);
 
-    myPointGrid.draw(1, 3, false); <--- Draw our PointGrid as circles, size 3, with no weight coloring.
+    myPointGrid.draw(1, 3, false); <--- Draw our PointGrid as circles, size 3, with weight not influencing our alpha.
 }
 ```
 
@@ -151,7 +151,7 @@ setup() {
 
 draw() {
     background(0);
-    myPointGrid.draw(1, 3, true); <--- Draw as circles, size 3, and color according to weight (0 - black, 1.0 - white)
+    myPointGrid.draw(1, 3, true); <--- Draw as circles, size 3, and alpha according to weight (0 - transparent, 1.0 - opaque)
 }
 ```
 
@@ -175,7 +175,7 @@ draw() {
     background(0);
 
     for (GridPoint point : myPointGrid) { <--- Loop through all the GridPoints in our PointGrid
-        point.draw(1, point.weight * 10, false); <--- Draw every point as a circle, but its size is determined by its weight.
+        point.draw(1, point.weight * 10, true); <--- Draw every point as a circle, but its size is determined by its weight.
     }
 }
 ```
