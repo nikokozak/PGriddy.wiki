@@ -1,5 +1,7 @@
 ## The PointGrid Class
 
+[Constructing a PointGrid](PointGrid#Constructing a PointGrid)
+
 ### Constructing a PointGrid
 
 ```
