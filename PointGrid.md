@@ -1,8 +1,15 @@
 ## The PointGrid Class
 
-[Constructing a PointGrid](PointGrid#Constructing-a-PointGrid)
+- [Constructing a PointGrid](PointGrid#Constructing-a-PointGrid)
+- [Drawing a PointGrid](PointGrid#Drawing-a-PointGrid)
+- [Coloring a PointGrid](PointGrid#Coloring-a-Grid)
+- [Iterating through GridPoints](PointGrid#Iterating-through-GridPoints)
+- [Getting GridPoints](PointGrid#Getting-Points)
+- [Weighting a PointGrid](PointGrid#Weighting-a-PointGrid)
+- [Images](PointGrid#Images)
+- [Gradients](PointGrid#Gradients)
+- [Noise](PointGrid#Noise)
 
-[Drawing a PointGrid](PointGrid#Drawing-a-PointGrid)
 
 ### Constructing a PointGrid
 
