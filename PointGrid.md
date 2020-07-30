@@ -1,6 +1,7 @@
 ## The PointGrid Class
 
 [Constructing a PointGrid](PointGrid#Constructing-a-PointGrid)
+
 [Drawing a PointGrid](PointGrid#Drawing-a-PointGrid)
 
 ### Constructing a PointGrid
