@@ -1,4 +1,4 @@
-**A collection of tools for working with grids of points in Processing**
+### A collection of tools for working with grids of points in Processing
 
 P-Griddy is a simple library for working with grids, grid-points, and grid-based graphics in Processing. It's a compilation of many functions and workflows I found myself using constantly in my own work. P-Griddy is useful when working with limited resolution systems (like **LED arrays**), or just for the sake of its **low-fi aesthetic** (which I quite like).
 
