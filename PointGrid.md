@@ -1,6 +1,6 @@
 ## The PointGrid Class
 
-[Constructing a PointGrid](PointGrid###Constructing a PointGrid)
+[Constructing a PointGrid](PointGrid# Constructing a PointGrid)
 [One Two](http://google.com/ )
 
 ### Constructing a PointGrid
