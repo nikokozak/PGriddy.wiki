@@ -1,9 +1,10 @@
 ## The PointGrid Class
 
-[Constructing a PointGrid](PointGrid# Constructing a PointGrid)
+[Constructing a PointGrid](PointGrid#Maybe)
 [One Two](http://google.com/ )
 
 ### Constructing a PointGrid
+### Maybe
 
 ```
 new PointGrid(int centerX, int centerY, int xPoints, int yPoints, int spacingX, int spacingY);
